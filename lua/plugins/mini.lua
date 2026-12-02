@@ -83,4 +83,28 @@ return {
     },
     version = false,
   },
+  {
+    'nvim-mini/mini.files',
+    event = 'VeryLazy',
+    opts = true,
+    keys = {
+      {
+        '<leader>bd',
+        function()
+          require('mini.files').open()
+        end,
+        mode = 'n',
+        desc = '[V]iew directory of pwd',
+      },
+      {
+        '<leader>br',
+        function()
+          require('mini.files').open(require('mini.files').get_latest_path())
+        end,
+        mode = 'n',
+        desc = '[R]eturn to last browsed path',
+      },
+    },
+    version = false,
+  },
 }

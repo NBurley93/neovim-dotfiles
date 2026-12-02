@@ -33,28 +33,6 @@ return {
       },
     },
   },
-
-  -- oil.nvim: a file explorer
-  {
-    'stevearc/oil.nvim',
-    config = function()
-      require('oil').setup({
-        view_options = {
-          show_hidden = true,
-        },
-      })
-    end,
-    keys = {
-      {
-        '<leader>pv',
-        '<cmd>Oil<cr>',
-        mode = 'n',
-        desc = '[V]iew cwd with Oil',
-      },
-    },
-    dependencies = { require('common.defines').WEB_DEVICONS_PROVIDER },
-  },
-
   {
     'folke/flash.nvim',
     event = 'VeryLazy',

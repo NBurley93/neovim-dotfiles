@@ -189,7 +189,11 @@ local function BigFileGuard()
           vim.wo[win].foldmethod = 'manual'
           vim.wo[win].foldenable = false
         end
-        vim.notify('Large file: treesitter, syntax, folds and LSP disabled', vim.log.levels.INFO, { title = 'Big file' })
+        vim.notify(
+          'Large file: treesitter, syntax, folds and LSP disabled',
+          vim.log.levels.INFO,
+          { title = 'Big file' }
+        )
       end)
     end,
   })
@@ -491,6 +495,17 @@ local function TransparentFloats()
   })
 end
 
+local function MiniFiles()
+  autocmd('User', {
+    pattern = 'MiniFilesWindowUpdate',
+    callback = function(args)
+      local win = vim.wo[args.data.win_id]
+      win.number = true
+      win.relativenumber = true
+    end,
+  })
+end
+
 return {
   config = function()
     -- Highlight on yank
@@ -512,5 +527,6 @@ return {
     EditorQoL()
     BigFileGuard()
     TransparentFloats()
+    MiniFiles()
   end,
 }
