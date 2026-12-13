@@ -67,9 +67,9 @@ return {
       {
         '<leader>us',
         function()
-          require('neotest').summary.open()
+          require('neotest').summary.toggle()
         end,
-        desc = 'Open unit-test summary window',
+        desc = 'Toggle unit-test summary window',
       },
       {
         '<leader>ut',

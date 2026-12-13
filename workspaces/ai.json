@@ -1,0 +1,26 @@
+{
+  "name": "AI Pair Coding",
+  "desc": "Editor + right-hand AI CLI terminal",
+  "priority": 100,
+  "explorer": false,
+  "panels": [
+    {
+      "type": "terminal",
+      "position": "right",
+      "width": 0.4,
+      "title_prefix": "AI: ",
+      "prompt": "AI Pair Coding CLI:",
+      "choices": [
+        {
+          "label": "Antigravity (agy)",
+          "cmd": "agy"
+        },
+        {
+          "label": "Claude Code (claude)",
+          "cmd": "claude"
+        }
+      ],
+      "allow_custom": true
+    }
+  ]
+}

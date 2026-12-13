@@ -1,0 +1,18 @@
+{
+  "name": "Python",
+  "desc": "Explorer + Neotest summary",
+  "priority": 10,
+  "markers": [
+    "pyproject.toml",
+    "Pipfile",
+    "pytest.ini",
+    "setup.py",
+    "requirements.txt"
+  ],
+  "explorer": true,
+  "panels": [
+    {
+      "type": "neotest"
+    }
+  ]
+}

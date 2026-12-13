@@ -33,6 +33,40 @@ return {
       },
     },
   },
+  -- oil.nvim: edit directories like a normal Neovim buffer
+  {
+    'stevearc/oil.nvim',
+    cmd = 'Oil',
+    dependencies = { require('common.defines').WEB_DEVICONS_PROVIDER },
+    opts = {
+      -- Let Snacks.explorer own directory startup (`nvim .`)
+      default_file_explorer = false,
+      delete_to_trash = true,
+      view_options = {
+        show_hidden = true,
+      },
+      float = {
+        padding = 4,
+        max_width = 100,
+        max_height = 40,
+        border = 'rounded',
+      },
+      keymaps = {
+        ['q'] = { 'actions.close', mode = 'n' },
+      },
+    },
+    keys = {
+      {
+        '-',
+        function()
+          require('oil').open_float()
+        end,
+        mode = 'n',
+        desc = 'Edit directory in Oil',
+      },
+    },
+  },
+
   {
     'folke/flash.nvim',
     event = 'VeryLazy',

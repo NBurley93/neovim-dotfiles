@@ -495,13 +495,46 @@ local function TransparentFloats()
   })
 end
 
-local function MiniFiles()
+-- Notify LSP clients when files are moved/renamed in oil.nvim so imports update automatically
+local function OilLspRename()
   autocmd('User', {
-    pattern = 'MiniFilesWindowUpdate',
+    pattern = 'OilActionsPost',
+    group = augroup('oil_lsp_rename', { clear = true }),
+    desc = 'Notify LSP clients when files are moved or renamed in oil.nvim',
     callback = function(args)
-      local win = vim.wo[args.data.win_id]
-      win.number = true
-      win.relativenumber = true
+      if args.data.err then
+        return
+      end
+      local oil_util = require('oil.util')
+      local oil_fs = require('oil.fs')
+      for _, action in ipairs(args.data.actions) do
+        if action.type == 'move' then
+          local _, src_posix = oil_util.parse_url(action.src_url)
+          local _, dest_posix = oil_util.parse_url(action.dest_url)
+          local src = src_posix and oil_fs.posix_to_os_path(src_posix)
+          local dest = dest_posix and oil_fs.posix_to_os_path(dest_posix)
+          if src and dest then
+            Snacks.rename.on_rename_file(src, dest)
+          end
+        end
+      end
+    end,
+  })
+end
+
+-- Auto-open a matching project workspace when Neovim is launched on a directory (`nvim .`)
+local function WorkspaceAutoOpen()
+  autocmd('VimEnter', {
+    group = augroup('workspace_auto_open', { clear = true }),
+    desc = 'Open matching project workspace when starting Neovim on a directory',
+    callback = function()
+      if vim.fn.argc() ~= 1 or vim.fn.isdirectory(vim.fn.argv(0)) ~= 1 then
+        return
+      end
+      local dir = vim.fn.fnamemodify(vim.fn.argv(0), ':p')
+      vim.schedule(function()
+        require('common.workspaces').open_for_dir(dir)
+      end)
     end,
   })
 end
@@ -527,6 +560,7 @@ return {
     EditorQoL()
     BigFileGuard()
     TransparentFloats()
-    MiniFiles()
+    OilLspRename()
+    WorkspaceAutoOpen()
   end,
 }

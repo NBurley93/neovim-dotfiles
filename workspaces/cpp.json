@@ -1,0 +1,19 @@
+{
+  "name": "C++",
+  "desc": "Explorer + Overseer tasks",
+  "priority": 40,
+  "markers": [
+    "CMakeLists.txt",
+    "compile_commands.json",
+    "meson.build",
+    "Makefile"
+  ],
+  "explorer": true,
+  "panels": [
+    {
+      "type": "overseer",
+      "direction": "right",
+      "preload_cache": true
+    }
+  ]
+}

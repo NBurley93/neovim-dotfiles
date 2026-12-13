@@ -1,0 +1,11 @@
+{
+  "name": "Neovim (Lua)",
+  "desc": "Explorer",
+  "priority": 40,
+  "markers": [
+    "init.lua",
+    "lazy-lock.json"
+  ],
+  "explorer": true,
+  "panels": []
+}

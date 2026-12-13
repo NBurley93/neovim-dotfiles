@@ -300,6 +300,54 @@ local function setup_winbar_segments(active)
   }
 end
 
+local function setup_tabline_segments()
+  return {
+    lualine_a = {
+      {
+        'buffers',
+        show_filename_only = true,
+        show_modified_status = true,
+        mode = 0,
+        max_length = function()
+          return vim.o.columns
+        end,
+        component_separators = { left = '│', right = '│' },
+        -- Inactive lualine_a has bg = none under transparent themes, which makes
+        -- the %Z{} separator fall back to default white fg on top of the active chip
+        buffers_color = {
+          active = 'lualine_a_normal',
+          inactive = 'lualine_b_normal',
+        },
+        filetype_names = {
+          snacks_picker_list = 'Explorer',
+          OverseerList = 'Overseer',
+          NeogitStatus = 'Neogit',
+          DiffviewFiles = 'Diffview',
+          lazy = 'Lazy',
+          mason = 'Mason',
+        },
+        symbols = {
+          modified = ' ●',
+          alternate_file = '',
+          directory = '',
+        },
+      },
+    },
+    lualine_b = {},
+    lualine_c = {},
+    lualine_x = {},
+    lualine_y = {},
+    lualine_z = {
+      {
+        'tabs',
+        cond = function()
+          return #vim.api.nvim_list_tabpages() > 1
+        end,
+      },
+    },
+  }
+end
+
 local function setup_options()
   return {
     icons_enabled = true,
@@ -318,6 +366,14 @@ local function setup_options()
         'noice',
         'oil',
         'DiffviewFiles',
+        'snacks_layout_box',
+        'snacks_picker_list',
+        'snacks_picker_input',
+        'snacks_terminal',
+        'OverseerList',
+        'neotest-summary',
+        'neotest-output-panel',
+        'trouble',
         'dapui_scopes',
         'dapui_watches',
         'dapui_stacks',
@@ -342,7 +398,7 @@ return {
       options = setup_options(),
       sections = setup_line_segments(),
       inactive_sections = setup_inactive_segments(),
-      tabline = {},
+      tabline = setup_tabline_segments(),
       winbar = setup_winbar_segments(true),
       inactive_winbar = setup_winbar_segments(false),
       extensions = { 'trouble', 'lazy', 'mason', 'oil' },

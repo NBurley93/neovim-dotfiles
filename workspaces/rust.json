@@ -1,0 +1,16 @@
+{
+  "name": "Rust",
+  "desc": "Explorer + Overseer tasks",
+  "priority": 30,
+  "markers": [
+    "Cargo.toml"
+  ],
+  "explorer": true,
+  "panels": [
+    {
+      "type": "overseer",
+      "direction": "right",
+      "preload_cache": true
+    }
+  ]
+}

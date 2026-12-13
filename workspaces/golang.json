@@ -1,0 +1,17 @@
+{
+  "name": "Golang",
+  "desc": "Explorer + Trouble diagnostics",
+  "priority": 20,
+  "markers": [
+    "go.mod",
+    "go.work"
+  ],
+  "explorer": true,
+  "panels": [
+    {
+      "type": "trouble",
+      "mode": "diagnostics",
+      "position": "right"
+    }
+  ]
+}

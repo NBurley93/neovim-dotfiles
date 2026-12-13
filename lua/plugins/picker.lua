@@ -1,9 +1,30 @@
--- Snacks.picker: fuzzy finding, and the backend for vim.ui.select
+-- Snacks.picker & Snacks.explorer: fuzzy finding, file drawer, and the backend for vim.ui.select
 -- Merged by lazy.nvim with the main snacks.nvim spec in utils.lua
 return {
   {
     'folke/snacks.nvim',
     keys = {
+      {
+        '<leader>`',
+        function()
+          Snacks.explorer()
+        end,
+        desc = 'Toggle File Explorer',
+      },
+      {
+        '<leader>pv',
+        function()
+          Snacks.explorer()
+        end,
+        desc = 'Toggle File Explorer (alt)',
+      },
+      {
+        '<leader>pp',
+        function()
+          Snacks.picker.projects()
+        end,
+        desc = '[P]roject [P]icker',
+      },
       {
         '<leader>sf',
         function()
@@ -83,6 +104,9 @@ return {
       },
     },
     opts = {
+      explorer = {
+        replace_netrw = true,
+      },
       picker = {
         prompt = '\u{ed23}  ',
         layout = {
@@ -122,6 +146,44 @@ return {
         },
         sources = {
           files = { hidden = true },
+          explorer = {
+            auto_close = false,
+            jump = { close = false },
+            hidden = true,
+            actions = {
+              open_in_oil = function(picker)
+                local dir = picker:dir()
+                picker:close()
+                vim.schedule(function()
+                  require('oil').open_float(dir)
+                end)
+              end,
+            },
+            win = {
+              list = {
+                b = { miniindentscope_disable = true },
+                keys = {
+                  ['<a-h>'] = false,
+                  ['E'] = { 'open_in_oil', desc = 'Edit directory in Oil' },
+                },
+              },
+            },
+          },
+          projects = {
+            confirm = function(picker, item)
+              -- picker:close()
+              if not item then
+                return
+              end
+              local dir = item.file
+              vim.cmd.tcd(dir)
+              vim.schedule(function()
+                if not require('common.workspaces').open_for_dir(dir) then
+                  Snacks.explorer({ cwd = dir })
+                end
+              end)
+            end,
+          },
           buffers = { current = false, layout = { preset = 'select' } },
           lines = { layout = { preset = 'select', preview = false } },
           diagnostics = { layout = { preset = 'dropdown' } },

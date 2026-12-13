@@ -1,0 +1,205 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Neovim Workspace Profile",
+  "description": "Declarative project workspace profile loaded by lua/common/workspaces.lua",
+  "type": "object",
+  "required": ["name", "panels"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional JSON Schema reference."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique workspace identifier for :Workspace <id>. Defaults to the filename without .json."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Display name shown in the workspace picker and notifications."
+    },
+    "desc": {
+      "type": "string",
+      "description": "Short summary of the panels this workspace opens."
+    },
+    "priority": {
+      "type": "integer",
+      "default": 50,
+      "description": "Detection and picker sort order (lower numbers take precedence)."
+    },
+    "markers": {
+      "type": "array",
+      "description": "Project-root files or directories that auto-detect this workspace. Omit for manual-only workspaces.",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "explorer": {
+      "type": "boolean",
+      "default": false,
+      "description": "Open the left-hand Snacks.explorer drawer after opening workspace panels."
+    },
+    "panels": {
+      "type": "array",
+      "description": "Ancillary panels to open for this workspace.",
+      "items": {
+        "oneOf": [
+          {
+            "title": "Neotest Summary Panel",
+            "type": "object",
+            "required": ["type"],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "neotest",
+                "description": "Open the Neotest summary panel."
+              }
+            }
+          },
+          {
+            "title": "Overseer Task List Panel",
+            "type": "object",
+            "required": ["type"],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "overseer",
+                "description": "Open the Overseer task list panel."
+              },
+              "direction": {
+                "type": "string",
+                "enum": ["right", "left", "bottom"],
+                "default": "right",
+                "description": "Which edge to dock the Overseer task list on."
+              },
+              "preload_cache": {
+                "type": "boolean",
+                "default": false,
+                "description": "Preload Overseer task templates for the workspace directory."
+              },
+              "focus": {
+                "type": "boolean",
+                "default": false,
+                "description": "Move cursor focus into the Overseer panel on open."
+              }
+            }
+          },
+          {
+            "title": "Trouble Panel",
+            "type": "object",
+            "required": ["type"],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "trouble",
+                "description": "Open a Trouble panel."
+              },
+              "mode": {
+                "type": "string",
+                "enum": ["diagnostics", "symbols", "lsp", "qflist", "loclist"],
+                "default": "diagnostics",
+                "description": "Trouble view mode to open."
+              },
+              "position": {
+                "type": "string",
+                "enum": ["right", "left", "bottom", "top"],
+                "default": "right",
+                "description": "Split position for the Trouble window."
+              },
+              "focus": {
+                "type": "boolean",
+                "default": false,
+                "description": "Move cursor focus into the Trouble panel on open."
+              }
+            }
+          },
+          {
+            "title": "Snacks Terminal Panel",
+            "type": "object",
+            "required": ["type"],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "terminal",
+                "description": "Open a Snacks terminal panel running a CLI command."
+              },
+              "cmd": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Fixed command to run immediately (skips choices prompt)."
+              },
+              "position": {
+                "type": "string",
+                "enum": ["right", "left", "bottom", "top", "float"],
+                "default": "right",
+                "description": "Where to place the terminal window."
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "default": 0.4,
+                "description": "Width of the terminal (< 1 for fraction of editor width, >= 1 for columns)."
+              },
+              "title_prefix": {
+                "type": "string",
+                "default": "",
+                "description": "Prefix prepended to the terminal winbar title (e.g. 'AI: ')."
+              },
+              "prompt": {
+                "type": "string",
+                "default": "Select command:",
+                "description": "Prompt title when selecting from choices."
+              },
+              "choices": {
+                "type": "array",
+                "description": "Selectable CLI options shown via vim.ui.select when cmd is omitted.",
+                "items": {
+                  "type": "object",
+                  "required": ["cmd"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "Display label in the picker (defaults to cmd)."
+                    },
+                    "cmd": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "CLI command to launch."
+                    }
+                  }
+                }
+              },
+              "allow_custom": {
+                "type": "boolean",
+                "default": false,
+                "description": "Include a 'Custom command...' entry in the choices picker."
+              }
+            }
+          },
+          {
+            "title": "Neovim Command Panel",
+            "type": "object",
+            "required": ["type", "cmd"],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "command",
+                "description": "Run an arbitrary Neovim Ex command (e.g. 'Neogit' or 'DiffviewOpen')."
+              },
+              "cmd": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Ex command to execute."
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

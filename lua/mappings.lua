@@ -56,6 +56,15 @@ local function navigation_and_editing()
     vim.cmd.wincmd('l')
   end, { desc = 'Focus window right' })
 
+  -- Buffer navigation (matches tabline order)
+  vim.keymap.set('n', 'H', function()
+    pcall(vim.cmd.bprevious)
+  end, { desc = 'Previous buffer [:bprevious] [:bprev] [:bp]' })
+
+  vim.keymap.set('n', 'L', function()
+    pcall(vim.cmd.bnext)
+  end, { desc = 'Next buffer [:bnext] [:bn]' })
+
   -- Window pane splits
   vim.keymap.set('n', '<A-->', function()
     vim.cmd.new()
@@ -78,6 +87,12 @@ end
 
 local function plugin_ext()
   vim.keymap.set('n', '<leader>ll', vim.cmd.Lazy, { desc = 'Open Lazy [:Lazy]' })
+  vim.keymap.set('n', '<leader>pw', function()
+    require('common.workspaces').pick()
+  end, { desc = '[P]roject [W]orkspace [:Workspace]' })
+  vim.keymap.set('n', '<leader>pW', function()
+    require('common.workspaces').close_panels()
+  end, { desc = 'Close [W]orkspace panels [:WorkspaceClose]' })
 end
 
 local function pane_section(horizontal_or_vertical, split_portion)
